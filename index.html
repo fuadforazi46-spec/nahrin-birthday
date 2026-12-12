@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Birthday Surprise ♡</title>
+<style>
+:root{--pink:#ff8fb1;--rose:#ffe1eb;--cream:#fffaf5;--ink:#75465a}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--ink);background:linear-gradient(135deg,#fff7fb,#fff3e9);overflow-x:hidden}
+main{max-width:850px;margin:auto;padding:24px 18px 70px;text-align:center}
+h1,h2{font-weight:normal}h1{font-size:clamp(2.3rem,7vw,4.5rem);margin:12px 0}h2{font-size:2rem}
+p{line-height:1.7}.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial;color:#c16b8b}
+.panel{background:#ffffffc9;border:1px solid #f8d3df;border-radius:26px;padding:26px;margin:22px 0;box-shadow:0 12px 35px #d98ba51c}
+button{border:0;border-radius:999px;background:#f58caf;color:white;padding:14px 23px;font-size:15px;cursor:pointer;box-shadow:0 6px 16px #e58ca944}
+button:hover{transform:translateY(-2px)}.soft{background:#fff0f5;color:#a34e70;border:1px solid #f7cada;box-shadow:none}
+#intro{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.gift{font-size:100px;animation:bob 1.8s infinite ease-in-out;display:block;margin:16px}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.hidden{display:none!important}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{height:190px;border-radius:18px;background:linear-gradient(135deg,#ffd7e5,#fff0d9);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#a75c79;font:14px Arial}
+.photo img{width:100%;height:100%;object-fit:cover}
+.letter{background:#fff9f0;border:1px dashed #eab1c5;padding:24px;border-radius:18px;text-align:left;white-space:pre-line}
+.cake{font-size:90px;cursor:pointer;display:inline-block;animation:bob 2s infinite}
+.count{font: bold 28px Arial;color:#d56e91}.count small{display:block;font-size:11px;color:#9c7182;font-weight:normal}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp 6s linear forwards;z-index:5}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+footer{font:12px Arial;color:#b27d91;margin-top:35px}
+@media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}.photo{height:210px}}
+</style></head>
+<body>
+<main>
+<section id="intro">
+<div class="eyebrow">a tiny surprise, made with love</div>
+<div class="gift" aria-hidden="true">🎁</div>
+<h1>Hey Nahrin, someone made something special just for you… 🎀</h1>
+<p>A little bundle of smiles, memories and birthday magic is waiting for you.</p>
+<button onclick="openSurprise()">Open your surprise ♡</button>
+</section>
+<div id="content" class="hidden">
+<section class="panel">
+<div class="eyebrow">today is all about you</div>
+<h1>Happy Birthday, <span id="friendName">Bestie</span>! 🎀</h1>
+<p>Wishing you a day sprinkled with happiness, laughter and all your favourite things.</p>
+<button class="soft" onclick="toggleMusic()" id="musicBtn">♫ Play a little birthday tune</button>
+</section>
+<section class="panel">
+<div class="eyebrow">our little memory lane</div><h2>Favourite moments 📸</h2>
+<p>Replace these pictures with your favourite photos together.</p>
+<div class="gallery" id="gallery">
+<div class="photo">Our sunny day</div><div class="photo">A little smile</div><div class="photo">Garden memories</div><div class="photo">A lovely moment</div><div class="photo">A quiet pose</div><div class="photo">Bookish memories</div>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow">a note from my heart</div><h2>A little letter 💌</h2>
+<div class="letter" id="letter">Dear Nahrin,
+
+Happy birthday to one of the sweetest people in my life! 💗
+
+Some of the best memories are made from the simplest moments — random laughs, silly conversations, little adventures and all those times we made an ordinary day feel special. I’m so grateful for every memory we’ve made and excited for all the ones still waiting for us.
+
+May your days be filled with kindness, happiness, new adventures and everything your heart wishes for. Never stop being your lovely, wonderfully unique self.
+
+Thank you for being my best friend. Here's to more laughter, more memories and many more birthdays!
+
+With lots of love,
+Your best friend ♡</div>
+</section>
+<section class="panel">
+<div class="eyebrow">make a wish</div><h2>A cake just for you</h2>
+<div class="cake" onclick="blowCandles()" title="Tap the cake">🎂</div>
+<p id="cakeMsg">Tap the cake to make a wish! ✨</p>
+</section>
+<section class="panel">
+<div class="eyebrow">one more little surprise</div><h2>Open your birthday gift 🎁</h2>
+<div class="gift" id="giftBox">🎁</div>
+<button onclick="revealGift()">Unwrap it!</button>
+<h2 id="giftMsg" class="hidden">Your gift is… a whole year of friendship, fun and lovely memories! 🌷</h2>
+</section>
+<section class="panel">
+<div class="eyebrow">the countdown to your next celebration</div><h2>Countdown to your birthday… ⏳</h2>
+<div class="count" id="countdown">Add Nahrin’s birthday date in the code</div>
+</section>
+<footer>Made with ♡, just for you. Keep this little page close.</footer>
+</div></main>
+<script>
+// CUSTOMISE THESE THREE VALUES before publishing:
+const FRIEND_NAME = "Nahrin Nuha Khan"; // Replace with your friend's name
+const BIRTHDAY = "2007-12-13"; // Nahrin's birthday (YYYY-MM-DD)
+const PHOTO_URLS = ["photos/photo-1.jpg", "photos/photo-2.jpg", "photos/photo-3.jpg", "photos/photo-4.jpg", "photos/photo-5.jpg", "photos/photo-6.jpg"]; // Your uploaded memories
+
+document.getElementById("friendName").textContent=FRIEND_NAME;
+PHOTO_URLS.forEach((url,i)=>{if(url){const box=document.querySelectorAll(".photo")[i];box.innerHTML="";const img=document.createElement("img");img.src=url;img.alt="Nahrin birthday memory "+(i+1);box.appendChild(img)}});
+function openSurprise(){document.getElementById("intro").classList.add("hidden");document.getElementById("content").classList.remove("hidden");hearts();window.scrollTo(0,0)}
+function revealGift(){document.getElementById("giftBox").textContent="💝";document.getElementById("giftMsg").classList.remove("hidden");hearts()}
+function blowCandles(){document.getElementById("cakeMsg").textContent="Wish sent into the universe! ✨💗";document.querySelector(".cake").textContent="🍰";hearts()}
+let audioCtx=null,osc=null,playing=false,beat=null;
+function toggleMusic(){const btn=document.getElementById("musicBtn");if(!playing){audioCtx=new(window.AudioContext||window.webkitAudioContext)();let notes=[523.25,587.33,659.25,523.25,698.46,659.25,587.33,523.25];let i=0;function note(){if(!playing)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.34)}playing=true;note();beat=setInterval(note,380);btn.textContent="♫ Pause birthday tune"}else{playing=false;clearInterval(beat);if(audioCtx)audioCtx.close();btn.textContent="♫ Play a little birthday tune"}}
+function hearts(){for(let i=0;i<16;i++){setTimeout(()=>{let e=document.createElement("div");e.className="heart";e.textContent=["💗","🌸","💕","✨","🌷"][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+"vw";e.style.fontSize=(18+Math.random()*20)+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),6100)},i*130)}}
+function updateCountdown(){let now=new Date(),birth=new Date(BIRTHDAY+"T00:00:00");if(isNaN(birth)){document.getElementById("countdown").textContent="Please set a valid date in the code.";return}let target=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());if(target<now)target.setFullYear(now.getFullYear()+1);let d=target-now,days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000);document.getElementById("countdown").textContent=days+" days · "+hours+" hours · "+mins+" minutes"}
+updateCountdown();setInterval(updateCountdown,60000);
+setInterval(()=>{if(!document.getElementById("content").classList.contains("hidden")&&Math.random()>.5)hearts()},9000);
+</script></body></html>
