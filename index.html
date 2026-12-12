@@ -85,8 +85,15 @@ Your best friend ♡</div>
 // CUSTOMISE THESE THREE VALUES before publishing:
 const FRIEND_NAME = "Nahrin Nuha Khan"; // Replace with your friend's name
 const BIRTHDAY = "2007-12-13"; // Nahrin's birthday (YYYY-MM-DD)
-const PHOTO_URLS = ["photos/photo-1.jpg", "photos/photo-2.jpg", "photos/photo-3.jpg", "photos/photo-4.jpg", "photos/photo-5.jpg", "photos/photo-6.jpg"]; // Your uploaded memories
-
+const 
+const PHOTO_URLS = [
+  "photo-1.jpg",
+  "photo-2.jpg",
+  "photo-3.jpg",
+  "photo-4.jpg",
+  "photo-5.jpg",
+  "photo-6.jpg"
+];
 document.getElementById("friendName").textContent=FRIEND_NAME;
 PHOTO_URLS.forEach((url,i)=>{if(url){const box=document.querySelectorAll(".photo")[i];box.innerHTML="";const img=document.createElement("img");img.src=url;img.alt="Nahrin birthday memory "+(i+1);box.appendChild(img)}});
 function openSurprise(){document.getElementById("intro").classList.add("hidden");document.getElementById("content").classList.remove("hidden");hearts();window.scrollTo(0,0)}
